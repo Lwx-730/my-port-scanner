@@ -119,7 +119,7 @@ my-port-scanner/
 python3 -m unittest discover -s tests -v
 ```
 
-CI 已配置 `.github/workflows/ci.yml`：每次 push 到 `main` 或提 PR，会在 Python 3.9 / 3.10 / 3.11 / 3.12 四个版本上自动跑 `py_compile` + 全部单元测试，README 顶部的徽章会显示通过状态。
+CI 已配置 `.github/workflows/ci.yml`：每次 push 到 `main` 或提 PR，会在 Python 3.10 / 3.11 / 3.12 三个版本上自动跑 `py_compile` + 全部单元测试，README 顶部的徽章会显示通过状态。
 
 ## License
 
