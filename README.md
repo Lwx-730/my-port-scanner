@@ -1,5 +1,7 @@
 # my-port-scanner
 
+![CI](https://github.com/Lwx-730/my-port-scanner/actions/workflows/ci.yml/badge.svg)
+
 一个基于 Python 标准库的多线程 TCP 端口扫描器。命令行传参、并发扫描、结果有序输出、支持 JSON 导出，零第三方依赖。
 
 > 本项目从零实现，设计参考了 [vinitshahdeo/PortScanner](https://github.com/vinitshahdeo/PortScanner)，并在其基础上修复缺陷、改用现代并发模型与命令行交互。仅用于扫描自己拥有或已获授权的设备。
@@ -52,6 +54,8 @@ Port 22    Open    (ssh)
 Found 1 open port(s) in 0.13s
 ```
 
+运行截图放在 `assets/` 目录（如 `assets/demo.png`），在上方插入 `![运行截图](assets/demo.png)` 即可引用。用你自己终端的真实扫描画面，比文字更有说服力。
+
 ## 设计
 
 五步流水线，每个函数只做一件事：
@@ -94,6 +98,29 @@ main()         -> 串联、计时、输出
 | 输出 | 乱序、仅开放端口 | 有序 + 服务名 + 可选 JSON |
 | 依赖 | Python + Node/Express + Flask | 仅 Python 标准库 |
 
+## 项目结构
+
+```
+my-port-scanner/
+├── scanner.py                  # 主程序（六块函数，纯标准库）
+├── tests/
+│   └── test_scanner.py         # 10 个单元测试（unittest，无需联网）
+├── .github/workflows/ci.yml    # GitHub Actions：push/PR 自动跑语法检查 + 测试
+├── .gitignore                  # 忽略 __pycache__、虚拟环境、输出文件等
+├── LICENSE                     # MIT 许可证
+└── README.md
+```
+
+## 测试
+
+用标准库 `unittest`，无需安装 pytest，也不依赖外网（临时监听本地回环端口做验证）：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+CI 已配置 `.github/workflows/ci.yml`：每次 push 到 `main` 或提 PR，会在 Python 3.9 / 3.10 / 3.11 / 3.12 四个版本上自动跑 `py_compile` + 全部单元测试，README 顶部的徽章会显示通过状态。
+
 ## License
 
-MIT
+[MIT](LICENSE)
